@@ -200,13 +200,13 @@ if st.session_state.get("user_email"):
     if user_row and user_row[0] == "inactive":
         st.markdown(f"""
         <div style='background-color: #ffe6e6; padding: 25px; border-radius: 10px; border-left: 6px solid #ff4b4b; text-align: center;'>
-            <h3 style='color: #d9534f; margin-bottom: 15px;'>⚠️ Sizin hesabınız passivləşdirilib</h3>
+            <h3 style='color: #d9534f; margin-bottom: 15px;'>⚠️ Your account has been deactivated</h3>
             <p style='font-size: 16px; color: #333;'>
-                Xidmətdən istifadəyə davam etmək üçün aylıq <b>29 dollar</b> ödəniş etməlisiniz.
+                Xidmətdən istifadəyə davam etmək üçün aylıq <b>29 dollars</b>You need to make a payment.
             </p>
             <p style='font-size: 16px; color: #333;'>
-                Ödəniş və suallarınız üçün komandamızla əlaqə saxlayın: <br><br>
-                <a href='mailto:mmmdlinurlan339@gmail.com' style='background-color: #ff4b4b; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;'>Komanda ilə Əlaqə Saxlayın</a>
+               Contact our team regarding payments and questions.: <br><br>
+                <a href='mailto:mmmdlinurlan339@gmail.com' style='background-color: #ff4b4b; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;'>Contact the Team</a>
             </p>
         </div>
         """, unsafe_allow_html=True)
