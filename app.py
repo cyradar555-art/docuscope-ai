@@ -84,7 +84,7 @@ def init_db():
         )
     """)
     
-    # Əgər köhnə bazadırsa və sütunlar çatmırsa, avtomatik əlavə edirik (təhlükəsizlik üçün)
+    # Əgər köhnə bazadırsa və sütunlar çatmırsa, avtomatik əlavə edirik
     try:
         cursor.execute("ALTER TABLE users ADD COLUMN status TEXT")
     except:
