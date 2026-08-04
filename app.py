@@ -143,31 +143,67 @@ if not st.session_state.user_email:
                 st.error("Please enter a valid email address (e.g., name@gmail.com).")
     st.stop()
 
-# --- İSTİFADƏÇİNİN STATUSUNU BAZADAN YOXLAYIRIQ ---
-conn = sqlite3.connect("users.db", check_same_thread=False)
-cursor = conn.cursor()
-cursor.execute("SELECT status FROM users WHERE email = ?", (st.session_state.user_email,))
-user_record = cursor.fetchone()
-conn.close()
+# --- ADMIN PANELİ VƏ STATUS YOXLAMASI ---
+if st.session_state.get("user_email"):
+    # Əgər daxil olan email sənin admin emailindirsə
+    if st.session_state.user_email == "nurlanmmm554@gmail.com": # <-- Buraya öz admin emailini yaz
+        st.sidebar.divider()
+        st.sidebar.subheader("🔒 Admin İdarəetməsi")
+        admin_menu = st.sidebar.radio("Naviqasiya", ["Əsas Sayt", "Admin Panel"])
+        
+        if admin_menu == "Admin Panel":
+            st.title("DocuScope AI - Admin Paneli")
+            st.write("Burada qeydiyyatdan keçən müştəriləri görə və statuslarını dəyişə bilərsən.")
+            
+            conn = sqlite3.connect("users.db", check_same_thread=False)
+            cursor = conn.cursor()
+            cursor.execute("SELECT id, email, status, registration_date FROM users")
+            users = cursor.fetchall()
+            conn.close()
+            
+            st.subheader(f"Qeydiyyatdan keçən müştərilər ({len(users)})")
+            
+            for u in users:
+                user_id, u_email, u_status, u_reg_date = u
+                col1, col2, col3 = st.columns([3, 2, 2])
+                with col1:
+                    st.write(f"**{u_email}**")
+                    st.caption(f"Tarix: {u_reg_date}")
+                with col2:
+                    st.write(f"Status: {u_status}")
+                with col3:
+                    if u_status == "active":
+                        if st.button("Passiv et", key=f"pass_{user_id}"):
+                            conn = sqlite3.connect("users.db", check_same_thread=False)
+                            cursor = conn.cursor()
+                            cursor.execute("UPDATE users SET status = 'inactive' WHERE id = ?", (user_id,))
+                            conn.commit()
+                            conn.close()
+                            st.rerun()
+                    else:
+                        if st.button("Aktiv et", key=f"act_{user_id}"):
+                            conn = sqlite3.connect("users.db", check_same_thread=False)
+                            cursor = conn.cursor()
+                            cursor.execute("UPDATE users SET status = 'active' WHERE id = ?", (user_id,))
+                            conn.commit()
+                            conn.close()
+                            st.rerun()
+            st.stop() # Admin paneldədirsə əsas sayt işləməsin
 
-user_status = user_record[0] if user_record else "active"
+    # Adi istifadəçilər üçün status yoxlaması
+    conn = sqlite3.connect("users.db", check_same_thread=False)
+    cursor = conn.cursor()
+    cursor.execute("SELECT status FROM users WHERE email = ?", (st.session_state.user_email,))
+    user_row = cursor.fetchone()
+    conn.close()
 
-# Əgər admin paneldən passiv edilibsə:
-if user_status == "inactive":
-    st.markdown(f"""
-    <div style='background-color: #ffe6e6; padding: 25px; border-radius: 10px; border-left: 6px solid #ff4b4b; text-align: center; margin-top: 50px;'>
-        <h3 style='color: #d9534f; margin-bottom: 15px;'>⚠️ Your account has been suspended.</h3>
-        <p style='font-size: 16px; color: #333;'>
-            <b>{st.session_state.user_email}</b> — Your account is temporarily inactive.
-        </p>
-        <p style='font-size: 16px; color: #333;'>
-            Contact the team to activate your account.: <br>
-             <a href='mailto:mmmdlinurlan339@gmail.com' style='color: #0066cc; font-weight: bold; text-decoration: none;'>mmmdlinurlan339@gmail.com</a>
-        </p>
-    </div>
-    """, unsafe_allow_html=True)
-    
-    st.stop()
+    if user_row and user_row[0] == "inactive":
+        st.error("Sizin hesabınız admin tərəfindən passivləşdirilib.")
+        if st.button("Çıxış et"):
+            st.session_state.user_email = ""
+            st.query_params.clear()
+            st.rerun()
+        st.stop()
 # --- GİRİŞ EKRANI (Əgər email hələ yazılmayıbsa) ---
 if not st.session_state.user_email:
     st.markdown("<h2 style='text-align: center;'>DocuScope AI Workspace</h2>", unsafe_allow_html=True)
