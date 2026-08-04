@@ -198,11 +198,18 @@ if st.session_state.get("user_email"):
     conn.close()
 
     if user_row and user_row[0] == "inactive":
-        st.error("Sizin hesabınız admin tərəfindən passivləşdirilib.")
-        if st.button("Çıxış et"):
-            st.session_state.user_email = ""
-            st.query_params.clear()
-            st.rerun()
+        st.markdown(f"""
+        <div style='background-color: #ffe6e6; padding: 25px; border-radius: 10px; border-left: 6px solid #ff4b4b; text-align: center;'>
+            <h3 style='color: #d9534f; margin-bottom: 15px;'>⚠️ Sizin hesabınız passivləşdirilib</h3>
+            <p style='font-size: 16px; color: #333;'>
+                Xidmətdən istifadəyə davam etmək üçün aylıq <b>29 dollar</b> ödəniş etməlisiniz.
+            </p>
+            <p style='font-size: 16px; color: #333;'>
+                Ödəniş və suallarınız üçün komandamızla əlaqə saxlayın: <br><br>
+                <a href='mailto:mmmdlinurlan339@gmail.com' style='background-color: #ff4b4b; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;'>Komanda ilə Əlaqə Saxlayın</a>
+            </p>
+        </div>
+        """, unsafe_allow_html=True)
         st.stop()
 # --- GİRİŞ EKRANI (Əgər email hələ yazılmayıbsa) ---
 if not st.session_state.user_email:
