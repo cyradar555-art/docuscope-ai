@@ -203,10 +203,10 @@ if st.session_state.get("user_email"):
             <h3 style='color: #d9534f; margin-bottom: 15px;'>⚠️ Your account has been deactivated</h3>
             <p style='font-size: 16px; color: #333;'>
                 Monthly, to continue using the service <b>29 dollars</b>You need to make a payment.
-            </p>
-            <p style='font-size: 16px; color: #333;'>
-               Contact our team regarding payments and questions.: <br><br>
-                <a href='mailto:mmmdlinurlan339@gmail.com' style='background-color: #ff4b4b; color: white; padding: 10px 20px; text-decoration: none; border-radius: 5px; font-weight: bold;'>Contact the Team</a>
+            /p>
+            <p style='font-size: 15px; color: #333;'>
+                Contact our team regarding payments and questions:<br>
+                <a href='mailto:mmmdlinurlan339@gmail.com' style='color: #0066cc; font-weight: bold; text-decoration: underline;'>mmmdlinurlan339@gmail.com</a>
             </p>
         </div>
         """, unsafe_allow_html=True)
