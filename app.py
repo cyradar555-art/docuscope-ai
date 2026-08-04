@@ -146,7 +146,7 @@ if not st.session_state.user_email:
 # --- ADMIN PANELİ VƏ STATUS YOXLAMASI ---
 if st.session_state.get("user_email"):
     # Əgər daxil olan email sənin admin emailindirsə
-    if st.session_state.user_email == "nurlanmmm554@gmail.com": # <-- Buraya öz admin emailini yaz
+    if st.session_state.user_email == "mmmdlinurlan339@gmail.com": # <-- Buraya öz admin emailini yaz
         st.sidebar.divider()
         st.sidebar.subheader("🔒 Admin İdarəetməsi")
         admin_menu = st.sidebar.radio("Naviqasiya", ["Əsas Sayt", "Admin Panel"])
