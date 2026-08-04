@@ -202,7 +202,7 @@ if st.session_state.get("user_email"):
         <div style='background-color: #ffe6e6; padding: 25px; border-radius: 10px; border-left: 6px solid #ff4b4b; text-align: center;'>
             <h3 style='color: #d9534f; margin-bottom: 15px;'>⚠️ Your account has been deactivated</h3>
             <p style='font-size: 16px; color: #333;'>
-                Xidmətdən istifadəyə davam etmək üçün aylıq <b>29 dollars</b>You need to make a payment.
+                Monthly, to continue using the service <b>29 dollars</b>You need to make a payment.
             </p>
             <p style='font-size: 16px; color: #333;'>
                Contact our team regarding payments and questions.: <br><br>
